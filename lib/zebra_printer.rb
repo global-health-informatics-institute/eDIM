@@ -298,15 +298,27 @@ module ZebraPrinter #:nodoc:
   end
 
   class StandardLabel < Label  
-    def initialize()
+    def initialize
       dimensions = YAML.load_file("#{Rails.root}/config/application.yml")['label_size'] rescue nil
+
       if dimensions.blank?
         dimensions = (GlobalProperty.find_by_property("label_width_height").property_value rescue nil || "#{(3*203)},#{(2*203)}")
       end
-      dimensions = dimensions.split(",").collect{|d|d.to_i}
+
+      dimensions = case dimensions
+                  when String
+                    dimensions.split(",").map(&:to_i)
+                  when Array
+                    dimensions.map(&:to_i)
+                  when Integer
+                    [dimensions, (2 * 203)] # Default height if only width is provided
+                  else
+                    [(3 * 203), (2 * 203)]
+                  end
+
       super(dimensions.first, dimensions.last, 'T')
-    end  
+    end
   end
-  
+
   
 end

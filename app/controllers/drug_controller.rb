@@ -6,7 +6,7 @@ class DrugController < ApplicationController
     drug_names = drugs.map do |v|
       "<li value='#{v.name.html_safe}'>#{v.name.html_safe}</li>"
     end
-    render :text => drug_names.join('') and return
+    render html: drug_names.join('').html_safe and return
   end
 
   def index

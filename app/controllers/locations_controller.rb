@@ -24,7 +24,7 @@ class LocationsController < ApplicationController
       "<li value=\"#{v.location_id}\">#{v.name}</li>"
     end
 
-    render :text => names.join('')
+    render html: names.join('').html_safe and return
 
   end
 
